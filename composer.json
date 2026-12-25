@@ -63,6 +63,9 @@
     "symfony/security-core": "To record the user who deleted each object"
   },
   "config": {
+    "allow-plugins": {
+      "php-http/discovery": true
+    },
     "sort-packages": true
   },
   "autoload": {
