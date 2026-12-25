@@ -1,0 +1,80 @@
+{
+  "name": "austral/trash-bundle",
+  "type": "symfony-bundle",
+  "description": "Austral Trash Bundle: a trash for the entities, restored with their links or deleted permanently, and its module in the admin",
+  "keywords": [
+    "Austral",
+    "Trash",
+    "Soft delete",
+    "Doctrine"
+  ],
+  "license": "MIT",
+  "homepage": "https://austral.dev",
+  "authors": [
+    {
+      "name": "Matthieu Beurel",
+      "email": "matthieu@austral.dev",
+      "role": "Developer"
+    }
+  ],
+  "require": {
+    "php": ">=8.4 <9.0",
+    "ext-mbstring": "*",
+    "austral/contracts": "^4.0",
+    "austral/entity-bundle": "^4.0",
+    "doctrine/dbal": "^4.0",
+    "doctrine/doctrine-bundle": "^3.2.2",
+    "doctrine/orm": "^3.7",
+    "doctrine/persistence": "^4.0",
+    "psr/clock": "^1.0",
+    "symfony/config": "^7.4",
+    "symfony/console": "^7.4",
+    "symfony/dependency-injection": "^7.4",
+    "symfony/event-dispatcher": "^7.4",
+    "symfony/event-dispatcher-contracts": "^3.5",
+    "symfony/http-kernel": "^7.4",
+    "symfony/uid": "^7.4",
+    "symfony/yaml": "^7.4"
+  },
+  "require-dev": {
+    "austral/admin-bundle": "^4.0",
+    "austral/cache-bundle": "^4.0",
+    "austral/elastic-search-bundle": "^4.0",
+    "austral/entity-file-bundle": "^4.0",
+    "austral/entity-translate-bundle": "^4.0",
+    "austral/seo-bundle": "^4.0",
+    "austral/tools-bundle": "^4.0",
+    "friendsofphp/php-cs-fixer": "^3.64",
+    "phpstan/phpstan": "^2.0",
+    "phpstan/phpstan-symfony": "^2.0",
+    "phpunit/phpunit": "^11.5",
+    "symfony/browser-kit": "^7.4",
+    "symfony/css-selector": "^7.4",
+    "symfony/dom-crawler": "^7.4",
+    "symfony/framework-bundle": "^7.4",
+    "symfony/http-foundation": "^7.4",
+    "symfony/security-core": "^7.4"
+  },
+  "suggest": {
+    "austral/admin-bundle": "For the trash of the back office: the deletions of the modules go to the trash, page of the trash (Bridge/Admin)",
+    "austral/cache-bundle": "To invalidate the renders of the objects put in the trash or restored (Bridge/Cache)",
+    "austral/elastic-search-bundle": "To remove the objects in the trash from the search index (Bridge/ElasticSearch)",
+    "austral/seo-bundle": "To unpublish the URLs of the objects in the trash (Bridge/Seo)",
+    "symfony/security-core": "To record the user who deleted each object"
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "autoload": {
+    "psr-4": {
+      "Austral\\TrashBundle\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Austral\\TrashBundle\\Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

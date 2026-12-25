@@ -1,0 +1,10 @@
+# Services of the bridge with seo-bundle, loaded only when AustralSeoBundle is enabled (AustralTrashExtension).
+services:
+
+  Austral\TrashBundle\Bridge\Seo\UrlStatusListener:
+    arguments:
+      $urlParameters: '@Austral\SeoBundle\EntityManager\UrlParameterEntityManager'
+      $urlObjects: '@Austral\SeoBundle\Mapping\UrlObjectRegistry'
+    tags:
+      - { name: kernel.event_listener, event: 'austral.trash.trashing', method: onTrashing }
+      - { name: kernel.event_listener, event: 'austral.trash.restoring', method: onRestoring }

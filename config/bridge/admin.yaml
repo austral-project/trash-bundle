@@ -1,0 +1,50 @@
+# Services of the bridge with admin-bundle, loaded only when AustralAdminBundle is enabled (AustralTrashExtension).
+services:
+
+  Austral\TrashBundle\Bridge\Admin\TrashModules:
+    arguments:
+      $trash: '@Austral\TrashBundle\Trash\TrashManager'
+      $enabled: '%austral_trash.enabled%'
+      $include: '%austral_trash.modules.include%'
+      $exclude: '%austral_trash.modules.exclude%'
+
+  Austral\TrashBundle\Bridge\Admin\TrashAccess:
+    arguments:
+      $authorizationChecker: '@security.authorization_checker'
+      $modules: '@austral.admin.module_factory'
+      $query: '@Austral\AdminBundle\Page\EntityQuery'
+      $items: '@Austral\TrashBundle\EntityManager\TrashItemEntityManager'
+      $trash: '@Austral\TrashBundle\Trash\TrashManager'
+      $merger: '@Austral\TrashBundle\Query\SubqueryMerger'
+
+  Austral\TrashBundle\Bridge\Admin\TrashAdmin:
+    arguments:
+      $trash: '@Austral\TrashBundle\Trash\TrashManager'
+      $access: '@Austral\TrashBundle\Bridge\Admin\TrashAccess'
+      $items: '@Austral\TrashBundle\EntityManager\TrashItemEntityManager'
+      $registry: '@austral.admin.module_registry'
+      $urls: '@austral.admin.url_generator'
+      $responder: '@Austral\AdminBundle\Page\ActionResponder'
+    tags:
+      - { name: austral.admin }
+
+  # After the listeners that refuse a deletion
+  Austral\TrashBundle\Bridge\Admin\Listener\DeleteListener:
+    arguments:
+      $trash: '@Austral\TrashBundle\Trash\TrashManager'
+      $modules: '@Austral\TrashBundle\Bridge\Admin\TrashModules'
+      $guard: '@Austral\TrashBundle\Trash\DeletionGuard'
+      $purgeAfterDays: '%austral_trash.purge.after_days%'
+    tags:
+      - { name: kernel.event_listener, event: 'austral.admin.object.delete', method: onDelete, priority: -10 }
+      - { name: kernel.event_listener, event: 'austral.admin.object.delete_messages', method: onDeleteMessages }
+
+  Austral\TrashBundle\Bridge\Admin\Listener\ConfigurationCheckListener:
+    arguments:
+      $items: '@Austral\TrashBundle\EntityManager\TrashItemEntityManager'
+      $scope: '@Austral\TrashBundle\Filter\FilterScope'
+      $modules: '@Austral\TrashBundle\Bridge\Admin\TrashModules'
+      $registry: '@austral.admin.module_registry'
+      $enabled: '%austral_trash.enabled%'
+    tags:
+      - { name: kernel.event_listener, event: 'austral.admin.configuration_check' }

@@ -1,0 +1,13 @@
+# Services of the bridge with cache-bundle, loaded only when AustralCacheBundle is enabled (AustralTrashExtension).
+services:
+
+  # $resultKeys is set by CacheResultKeyPass
+  Austral\TrashBundle\Bridge\Cache\CacheInvalidationListener:
+    arguments:
+      $renderCache: '@Austral\CacheBundle\Cache\RenderCache'
+      $resultCache: '@Austral\CacheBundle\Cache\ResultCache'
+      $dispatcher: '@event_dispatcher'
+      $resultKeys: []
+    tags:
+      - { name: kernel.event_listener, event: 'austral.trash.trashed' }
+      - { name: kernel.event_listener, event: 'austral.trash.restored' }

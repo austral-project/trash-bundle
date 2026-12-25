@@ -1,0 +1,27 @@
+# Module of trash-bundle in admin-bundle, added before the configuration of the application
+# (AustralTrashExtension::prepend(), only when admin-bundle is enabled). The application changes or disables it in
+# config/packages/austral_admin.yaml:
+#
+#   austral_admin:
+#     modules:
+#       trash: { enabled: false }
+#
+# Roles: ROLE_TRASH (list), ROLE_TRASH_RESTORE, ROLE_TRASH_DELETE (permanent deletion), ROLE_TRASH_TRUNCATE (empty the
+# trash). Whatever these roles, a user sees only the objects of the modules that he can list and where he can delete.
+austral_admin:
+  modules:
+    trash:
+      name:                       Trash
+      picto:                      austral-picto/trash
+      route:                      trash
+      navigation:
+        position:                 1900
+      class:                      Austral\TrashBundle\Bridge\Admin\TrashAdmin
+      entity_manager:             austral.entity_manager.trash_item
+      translate:                  female_c
+      truncate:                   true
+      batchActions:               true
+      objectRights:               false
+      extendActions:
+        restore:                  { method: restore, post: true }
+      disabledActions:            [ create, edit, duplicate, toggle, sort ]

@@ -1,0 +1,72 @@
+services:
+
+##### Entity manager
+  Austral\TrashBundle\EntityManager\TrashItemEntityManager:
+    arguments:
+      $doctrineEntityManager: '@doctrine.orm.entity_manager'
+      $eventDispatcher: '@event_dispatcher'
+      $class: '%austral.entity.trash_item.class%'
+
+  austral.entity_manager.trash_item:
+    alias: Austral\TrashBundle\EntityManager\TrashItemEntityManager
+    public: true
+
+##### Trash (the Doctrine filter "austral_trash" is added to doctrine by AustralTrashExtension::prepend())
+  Austral\TrashBundle\Filter\FilterScope:
+    arguments:
+      $entityManager: '@doctrine.orm.entity_manager'
+
+  Austral\TrashBundle\Trash\ReferenceInspector:
+    arguments:
+      $entityManager: '@doctrine.orm.entity_manager'
+
+  Austral\TrashBundle\Trash\CurrentUser:
+    arguments:
+      $tokenStorage: '@?security.token_storage'
+
+  Austral\TrashBundle\Trash\TrashManager:
+    arguments:
+      $doctrine: '@doctrine'
+      $entityManager: '@doctrine.orm.entity_manager'
+      $dispatcher: '@event_dispatcher'
+      $references: '@Austral\TrashBundle\Trash\ReferenceInspector'
+      $scope: '@Austral\TrashBundle\Filter\FilterScope'
+      $currentUser: '@Austral\TrashBundle\Trash\CurrentUser'
+      $itemClass: '%austral.entity.trash_item.class%'
+      $clock: '@?clock'
+
+  austral.trash.manager:
+    alias: Austral\TrashBundle\Trash\TrashManager
+    public: true
+
+  Austral\TrashBundle\Query\SubqueryMerger: ~
+
+  Austral\TrashBundle\Trash\DeletionGuard:
+    arguments:
+      $entityManager: '@doctrine.orm.entity_manager'
+      $references: '@Austral\TrashBundle\Trash\ReferenceInspector'
+      $scope: '@Austral\TrashBundle\Filter\FilterScope'
+      $itemClass: '%austral.entity.trash_item.class%'
+
+  austral.trash.deletion_guard:
+    alias: Austral\TrashBundle\Trash\DeletionGuard
+    public: true
+
+##### Purge
+  Austral\TrashBundle\Purge\TrashPurger:
+    arguments:
+      $trash: '@Austral\TrashBundle\Trash\TrashManager'
+      $entityManager: '@doctrine.orm.entity_manager'
+      $itemClass: '%austral.entity.trash_item.class%'
+      $clock: '@?clock'
+
+  austral.trash.purger:
+    alias: Austral\TrashBundle\Purge\TrashPurger
+    public: true
+
+  Austral\TrashBundle\Command\PurgeCommand:
+    arguments:
+      $purger: '@Austral\TrashBundle\Purge\TrashPurger'
+      $afterDays: '%austral_trash.purge.after_days%'
+    tags:
+      - { name: console.command, command: 'austral:trash:purge' }

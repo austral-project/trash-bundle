@@ -1,0 +1,16 @@
+# Services of the bridge with elastic-search-bundle, loaded only when AustralElasticSearchBundle is enabled
+# (AustralTrashExtension).
+services:
+
+  # The objects to index are given by the subscriber of elastic-search-bundle (priority 1024): those in the trash are taken
+  # out just after, before the listener of seo-bundle (priority 0) makes a document by URL
+  Austral\TrashBundle\Bridge\ElasticSearch\SearchIndexListener:
+    arguments:
+      $elasticSearch: '@austral.elastic_search'
+      $configuration: '@austral.elastic_search.config'
+      $trash: '@Austral\TrashBundle\Trash\TrashManager'
+      $urlObjects: '@?Austral\SeoBundle\Mapping\UrlObjectRegistry'
+    tags:
+      - { name: kernel.event_listener, event: 'austral.trash.trashed', method: onTrashed }
+      - { name: kernel.event_listener, event: 'austral.trash.restored', method: onRestored }
+      - { name: kernel.event_listener, event: 'austral.elastic_search.select.objects', method: onSelectObjects, priority: 512 }

@@ -1,0 +1,80 @@
+# Translations of trash-bundle in the admin (domain austral).
+pages:
+  names:
+    trash:
+      singular:                                 Trash
+      plural:                                   Trash
+
+roles:
+  restore:                                      Restore
+
+trash:
+  actions:
+    restore:                                    Restore
+    purge:                                      Delete permanently
+    empty:                                      Empty the trash
+  fields:
+    search:                                     Search
+    label:                                      Item
+    module:                                     Module
+    deletedBy:                                  Deleted by
+    deletedAt:                                  Deleted on
+  confirm:
+    delete:                                     Move to the trash?
+    delete_text:                                'The item is moved to the trash with those that depend on it: it can be restored.'
+    delete_text_days:                           'The item is moved to the trash with those that depend on it: it can be restored for %days% days.'
+    truncate:                                   Move all to the trash?
+    truncate_text:                              'All the items of the list are moved to the trash: they can be restored.'
+    truncate_text_days:                         'All the items of the list are moved to the trash: they can be restored for %days% days.'
+    batch:                                      Move the selection to the trash?
+    batch_text:                                 'The selected items are moved to the trash: they can be restored.'
+    batch_text_days:                            'The selected items are moved to the trash: they can be restored for %days% days.'
+    restore:                                    Restore?
+    batch_restore:                              Restore the selection?
+    batch_restore_text:                         The selected items are restored with those moved to the trash with them.
+    restore_text:                               The item is restored with those moved to the trash with it.
+    purge:                                      Delete permanently?
+    batch_purge:                                Delete permanently?
+    batch_purge_text:                           The selected items are deleted with those that depend on them, this action cannot be undone.
+    purge_text:                                 The item is deleted with those that depend on it, this action cannot be undone.
+    empty:                                      Empty the trash?
+    empty_text:                                 All the items of the trash are deleted permanently, this action cannot be undone.
+  flash:
+    deleted:                                    The item is in the trash.
+    truncated:                                  The items are in the trash.
+    batch:                                      '{1} 1 item is in the trash.|]1,Inf[ %count% items are in the trash.'
+    restored:                                   The item is restored.
+    batch_restored:                             '{1} 1 item is restored.|]1,Inf[ %count% items are restored.'
+    purged:                                     The item is permanently deleted.
+    emptied:                                    The trash is empty.
+    batch_purged:                               '{1} 1 item is permanently deleted.|]1,Inf[ %count% items are permanently deleted.'
+  refused:
+    referenced:                                 '"%label%" cannot be deleted, it is used by: %references%.'
+    trashed:                                    '"%label%" cannot be deleted, it is used by items of the trash: %references%. Restore them or delete them permanently first.'
+    parent:                                     '"%label%" cannot be restored: restore "%parent%" first, it is in the trash.'
+    missing:                                    '"%label%" cannot be restored: it does not exist any more.'
+    failed:                                     '"%label%" cannot be deleted permanently: the database refuses it, another item may use it.'
+    denied:                                     You cannot delete "%label%" permanently.
+  configuration:
+    enabled:
+      entitled:                                 Trash
+      description:                              The deletions of the admin go to the trash ("austral_trash.enabled").
+    filter:
+      entitled:                                 Filter of the trash
+      description:                              The filter "austral_trash" of Doctrine hides the objects in the trash from the site.
+    modules:
+      entitled:                                 Unknown modules
+      description:                              These paths of "austral_trash.modules" are not modules of the admin.
+    table:
+      entitled:                                 Table of the trash
+      description:                              'The table austral_trash_item cannot be read: create it with the migrations.'
+    items:
+      entitled:                                 Items in the trash
+      description:                              The items deleted, with those that depend on them.
+      hidden:                                   'The trash is disabled, but these items stay hidden: restore them or delete them permanently.'
+
+configuration:
+  descriptions:
+    trash:                                      The trash of the deleted items.
+  categories:
+    trash:                                      Trash

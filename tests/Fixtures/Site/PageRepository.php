@@ -1,0 +1,25 @@
+<?php
+
+/*
+ * This file is part of the Austral Trash Bundle package.
+ *
+ * (c) Austral <support@austral.dev>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
+namespace Austral\TrashBundle\Tests\Fixtures\Site;
+
+use Austral\EntityBundle\Repository\EntityRepository;
+
+/**
+ * Repository of the pages (the lists of the admin need a repository of entity-bundle).
+ *
+ * @extends EntityRepository<Page>
+ */
+final class PageRepository extends EntityRepository
+{
+}

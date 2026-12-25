@@ -1,0 +1,80 @@
+# Traductions de trash-bundle dans l'admin (domaine austral).
+pages:
+  names:
+    trash:
+      singular:                                 Corbeille
+      plural:                                   Corbeille
+
+roles:
+  restore:                                      Restaurer
+
+trash:
+  actions:
+    restore:                                    Restaurer
+    purge:                                      Supprimer définitivement
+    empty:                                      Vider la corbeille
+  fields:
+    search:                                     Recherche
+    label:                                      Élément
+    module:                                     Module
+    deletedBy:                                  Supprimé par
+    deletedAt:                                  Supprimé le
+  confirm:
+    delete:                                     Mettre à la corbeille ?
+    delete_text:                                'L’élément est mis à la corbeille avec ceux qui en dépendent : il peut être restauré.'
+    delete_text_days:                           'L’élément est mis à la corbeille avec ceux qui en dépendent : il peut être restauré pendant %days% jours.'
+    truncate:                                   Tout mettre à la corbeille ?
+    truncate_text:                              'Tous les éléments de la liste sont mis à la corbeille : ils peuvent être restaurés.'
+    truncate_text_days:                         'Tous les éléments de la liste sont mis à la corbeille : ils peuvent être restaurés pendant %days% jours.'
+    batch:                                      Mettre la sélection à la corbeille ?
+    batch_text:                                 'Les éléments sélectionnés sont mis à la corbeille : ils peuvent être restaurés.'
+    batch_text_days:                            'Les éléments sélectionnés sont mis à la corbeille : ils peuvent être restaurés pendant %days% jours.'
+    restore:                                    Restaurer ?
+    batch_restore:                              Restaurer la sélection ?
+    batch_restore_text:                         Les éléments sélectionnés sont restaurés avec ceux mis à la corbeille en même temps.
+    restore_text:                               L’élément est restauré avec ceux mis à la corbeille en même temps.
+    purge:                                      Supprimer définitivement ?
+    batch_purge:                                Supprimer définitivement ?
+    batch_purge_text:                           Les éléments sélectionnés sont supprimés avec ceux qui en dépendent, cette action est irréversible.
+    purge_text:                                 L’élément est supprimé avec ceux qui en dépendent, cette action est irréversible.
+    empty:                                      Vider la corbeille ?
+    empty_text:                                 Tous les éléments de la corbeille sont supprimés définitivement, cette action est irréversible.
+  flash:
+    deleted:                                    L’élément est dans la corbeille.
+    truncated:                                  Les éléments sont dans la corbeille.
+    batch:                                      '{1} 1 élément est dans la corbeille.|]1,Inf[ %count% éléments sont dans la corbeille.'
+    restored:                                   L’élément est restauré.
+    batch_restored:                             '{1} 1 élément est restauré.|]1,Inf[ %count% éléments sont restaurés.'
+    purged:                                     L’élément est supprimé définitivement.
+    emptied:                                    La corbeille est vidée.
+    batch_purged:                               '{1} 1 élément est supprimé définitivement.|]1,Inf[ %count% éléments sont supprimés définitivement.'
+  refused:
+    referenced:                                 '« %label% » ne peut pas être supprimé, il est utilisé par : %references%.'
+    trashed:                                    '« %label% » ne peut pas être supprimé, il est utilisé par des éléments de la corbeille : %references%. Restaurez-les ou supprimez-les définitivement d’abord.'
+    parent:                                     '« %label% » ne peut pas être restauré : restaurez d’abord « %parent% », qui est dans la corbeille.'
+    missing:                                    '« %label% » ne peut pas être restauré : il n’existe plus.'
+    failed:                                     '« %label% » ne peut pas être supprimé définitivement : la base de données le refuse, un autre élément l’utilise peut-être.'
+    denied:                                     Vous ne pouvez pas supprimer définitivement « %label% ».
+  configuration:
+    enabled:
+      entitled:                                 Corbeille
+      description:                              Les suppressions de l’administration vont à la corbeille (« austral_trash.enabled »).
+    filter:
+      entitled:                                 Filtre de la corbeille
+      description:                              Le filtre Doctrine « austral_trash » masque les objets de la corbeille sur le site.
+    modules:
+      entitled:                                 Modules inconnus
+      description:                              Ces chemins de « austral_trash.modules » ne sont pas des modules de l’administration.
+    table:
+      entitled:                                 Table de la corbeille
+      description:                              'La table austral_trash_item ne peut pas être lue : créez-la avec les migrations.'
+    items:
+      entitled:                                 Éléments dans la corbeille
+      description:                              Les éléments supprimés, avec ceux qui en dépendent.
+      hidden:                                   'La corbeille est désactivée, mais ces éléments restent masqués : restaurez-les ou supprimez-les définitivement.'
+
+configuration:
+  descriptions:
+    trash:                                      La corbeille des éléments supprimés.
+  categories:
+    trash:                                      Corbeille
