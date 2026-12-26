@@ -15,7 +15,7 @@ austral_admin:
       picto:                      austral-picto/trash
       route:                      trash
       navigation:
-        position:                 1900
+        position:                 3000
       class:                      Austral\TrashBundle\Bridge\Admin\TrashAdmin
       entity_manager:             austral.entity_manager.trash_item
       translate:                  female_c
